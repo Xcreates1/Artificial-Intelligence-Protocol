@@ -1,0 +1,189 @@
+{
+  "report_metadata": {
+    "title": "تقرير بروتوكولات الذكاء الاصطناعي",
+    "title_en": "AI Protocols Report",
+    "version": "1.0",
+    "language": "ar",
+    "format": "JSON",
+    "generated_at": "2025-01-01T00:00:00Z",
+    "status": "draft",
+    "author": "غير محدد"
+  },
+  "executive_summary": {
+    "overview": "تقرير يوثّق أهم بروتوكولات الذكاء الاصطناعي المستخدمة في ربط النماذج والوكلاء (Agents) والأدوات والبيانات، مع وصف وظيفة كل بروتوكول وحالته ونطاق استخدامه.",
+    "key_findings": [
+      "بروتوكول MCP أصبح معياراً فعلياً لربط النماذج بالأدوات والبيانات.",
+      "بروتوكول A2A يستهدف التواصل بين الوكلاء (Agent-to-Agent).",
+      "معايير OpenAI API وOpenAI-Compatible APIs هي الأكثر انتشاراً للوصول إلى النماذج.",
+      "البروتوكولات مفتوحة المصدر تسرّع التبني وتقلل الارتباط بمزوّد واحد."
+    ]
+  },
+  "protocols": [
+    {
+      "id": "PROT-001",
+      "name": "MCP",
+      "full_name": "Model Context Protocol",
+      "name_ar": "بروتوكول سياق النموذج",
+      "type": "context_and_tool_integration",
+      "developer": "Anthropic",
+      "release_year": 2024,
+      "license": "open_source",
+      "description": "بروتوكول مفتوح يوحّد طريقة ربط نماذج الذكاء الاصطناعي بالمصادر الخارجية (بيانات، أدوات، خدمات) عبر خوادم (Servers) وعملاء (Clients) باستخدام رسائل JSON-RPC.",
+      "transport": ["stdio", "HTTP with SSE", "Streamable HTTP"],
+      "message_format": "JSON-RPC 2.0",
+      "capabilities": ["resources", "prompts", "tools", "sampling", "roots"],
+      "use_cases": [
+        "ربط النموذج بقواعد البيانات",
+        "منح النموذج أدوات تنفيذ",
+        "دمج أنظمة المؤسسات مع المساعدين الذكيين"
+      ],
+      "status": "adopted_industry_standard",
+      "official_url": "https://modelcontextprotocol.io"
+    },
+    {
+      "id": "PROT-002",
+      "name": "A2A",
+      "full_name": "Agent2Agent Protocol",
+      "name_ar": "بروتوكول التواصل بين الوكلاء",
+      "type": "agent_interoperability",
+      "developer": "Google",
+      "release_year": 2025,
+      "license": "open_source",
+      "description": "بروتوكول يسمح لوكلاء الذكاء الاصطناعي المستقلين بالتواصل والتعاون وتبادل المهام بغض النظر عن البائع أو الإطار المستخدم، يعتمد على ملف تعريف الوكيل (Agent Card) واكتشاف القدرات.",
+      "message_format": "JSON-RPC 2.0 over HTTP(S)",
+      "capabilities": ["agent_discovery", "task_delegation", "streaming", "push_notifications"],
+      "use_cases": [
+        "تنسيق فرق من الوكلاء",
+        "تكامل وكلاء من منصات مختلفة",
+        "أتمتة سير العمل المعقدة"
+      ],
+      "status": "emerging",
+      "official_url": "https://a2a-protocol.org"
+    },
+    {
+      "id": "PROT-003",
+      "name": "OpenAI API",
+      "full_name": "OpenAI Chat Completions & Responses API",
+      "name_ar": "واجهة برمجة OpenAI",
+      "type": "model_access_api",
+      "developer": "OpenAI",
+      "release_year": 2022,
+      "license": "proprietary_spec_public",
+      "description": "واجهة REST قياسية للوصول إلى النماذج اللغوية، أصبحت شكلاً من أشكال البروتوكول الفعلي لأن العديد من المزوّدين يقدمون واجهات متوافقة معها (OpenAI-Compatible).",
+      "message_format": "JSON over HTTPS",
+      "capabilities": ["chat_completions", "responses", "function_calling", "embeddings", "streaming"],
+      "use_cases": [
+        "استدعاء النماذج اللغوية",
+        "بناء تطبيقات محادثة",
+        "تشغيل نماذج محلية عبر واجهة متوافقة"
+      ],
+      "status": "de_facto_standard",
+      "official_url": "https://platform.openai.com/docs"
+    },
+    {
+      "id": "PROT-004",
+      "name": "OpenAI-Compatible API",
+      "full_name": "OpenAI-Compatible REST API",
+      "name_ar": "واجهة متوافقة مع OpenAI",
+      "type": "model_access_api",
+      "developer": "مجتمعي / متعدد المزوّدين",
+      "release_year": 2023,
+      "license": "varies",
+      "description": "مواصفة غير رسمية تجعل واجهات المزوّدين الآخرين (مثل Ollama، vLLM، Together، Groq) متوافقة مع مسارات OpenAI، ما يتيح تبديل المزوّد دون تغيير الكود.",
+      "message_format": "JSON over HTTPS",
+      "capabilities": ["chat_completions", "embeddings", "models_listing"],
+      "use_cases": [
+        "تشغيل نماذج مفتوحة محلياً",
+        "تعدد المزوّدين (Multi-provider)",
+        "تقليل الارتباط بمزوّد واحد"
+      ],
+      "status": "widely_supported",
+      "official_url": null
+    },
+    {
+      "id": "PROT-005",
+      "name": "Function Calling / Tool Calling",
+      "full_name": "Tool / Function Calling Specification",
+      "name_ar": "مواصفة استدعاء الأدوات",
+      "type": "tool_invocation",
+      "developer": "متعدد (OpenAI, Anthropic, Google)",
+      "release_year": 2023,
+      "license": "public_specs",
+      "description": "آلية تُمكّن النموذج من طلب تنفيذ دالة أو أداة خارجية عبر مخرجات JSON منظمة، ثم إعادة النتيجة إلى النموذج لإكمال المهمة.",
+      "message_format": "JSON schema",
+      "capabilities": ["tool_schema_definition", "structured_output", "multi_tool_calls"],
+      "use_cases": [
+        "ربط النموذج بـ APIs",
+        "تنفيذ عمليات حقيقية (حجز، بحث، حساب)",
+        "بناء وكلاء أدوات"
+      ],
+      "status": "standard_practice",
+      "official_url": null
+    },
+    {
+      "id": "PROT-006",
+      "name": "Ollama API",
+      "full_name": "Ollama REST API",
+      "name_ar": "واجهة Ollama",
+      "type": "local_model_runtime_api",
+      "developer": "Ollama",
+      "release_year": 2023,
+      "license": "MIT",
+      "description": "واجهة REST لتشغيل النماذج المفتوحة محلياً وإدارتها، وتدعم أيضاً وضعاً متوافقاً مع OpenAI.",
+      "message_format": "JSON over HTTP",
+      "capabilities": ["generate", "chat", "embeddings", "model_management"],
+      "use_cases": [
+        "تشغيل نماذج محلية",
+        "تطوير بدون إنترنت",
+        "اختبار النماذج المفتوحة"
+      ],
+      "status": "popular_local_tool",
+      "official_url": "https://ollama.com"
+    }
+  ],
+  "comparison_table": [
+    {
+      "protocol": "MCP",
+      "primary_goal": "ربط النموذج بالأدوات والبيانات",
+      "layer": "Context/Tools",
+      "maturity": "high"
+    },
+    {
+      "protocol": "A2A",
+      "primary_goal": "تواصل الوكلاء مع بعضهم",
+      "layer": "Agent-to-Agent",
+      "maturity": "medium"
+    },
+    {
+      "protocol": "OpenAI API",
+      "primary_goal": "الوصول إلى النموذج",
+      "layer": "Model Access",
+      "maturity": "high"
+    },
+    {
+      "protocol": "Function Calling",
+      "primary_goal": "استدعاء الأدوات من النموذج",
+      "layer": "Tool Invocation",
+      "maturity": "high"
+    }
+  ],
+  "recommendations": [
+    "اعتماد MCP كطبقة تكامل قياسية للأدوات والبيانات.",
+    "مراقبة A2A لتنسيق الوكلاء في الأنظمة متعددة الوكلاء.",
+    "استخدام واجهات متوافقة مع OpenAI لضمان قابلية تبديل المزوّد.",
+    "توثيق كل بروتوكول مستخدم في المشروع مع إصداره وتاريخ اعتماده."
+  ],
+  "glossary": {
+    "agent": "وكيل ذكاء اصطناعي قادر على التخطيط وتنفيذ المهام",
+    "tool_calling": "طلب النموذج تنفيذ أداة خارجية",
+    "json_rpc": "بروتوكول استدعاء إجراءات عن بُعد بصيغة JSON",
+    "mcp_server": "خدمة توفّر أدوات/بيانات لنموذج عبر MCP",
+    "agent_card": "ملف يصف قدرات الوكيل في بروتوكول A2A"
+  },
+  "references": [
+    "https://modelcontextprotocol.io",
+    "https://a2a-protocol.org",
+    "https://platform.openai.com/docs",
+    "https://ollama.com"
+  ]
+}
