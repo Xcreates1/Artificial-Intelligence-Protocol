@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطاقة بروتوكول الذكاء الاصطناعي | AI Protocol Card</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111a2e;
+      --card-2: #16203a;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --green: #34d399;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1f2a44;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, system-ui, sans-serif;
+      background: radial-gradient(circle at top, #0f1b33, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 32px 16px;
+      min-height: 100vh;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: -40% -40% auto auto;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(56,189,248,.22), transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56,189,248,.12);
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,.35);
+      margin-bottom: 14px;
+    }
+    header.hero h1 { font-size: 32px; margin-bottom: 8px; }
+    header.hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    header.hero p.desc { color: var(--muted); max-width: 620px; margin: 0 auto; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(56,189,248,.5); }
+    .card .label { font-size: 12px; color: var(--muted); letter-spacing: .5px; }
+    .card .value { font-size: 18px; font-weight: 700; margin-top: 6px; }
+    .value.accent { color: var(--accent); }
+    .value.green { color: var(--green); }
+    .value.purple { color: var(--accent-2); }
+
+    section { margin-top: 28px; }
+    section h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      padding-right: 12px;
+      border-right: 4px solid var(--accent);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    ul.clean { list-style: none; }
+    ul.clean li {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    ul.clean li:last-child { border-bottom: none; }
+    ul.clean li::before { content: "◈"; color: var(--accent); flex-shrink: 0; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(167,139,250,.12);
+      color: var(--accent-2);
+      border: 1px solid rgba(167,139,250,.3);
+    }
+
+    .tests { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .test {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px;
+      background: rgba(52,211,153,.1);
+      border: 1px solid rgba(52,211,153,.3);
+      color: var(--green);
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .download-box {
+      margin-top: 30px;
+      background: linear-gradient(135deg, rgba(56,189,248,.12), rgba(167,139,250,.12));
+      border: 1px solid rgba(56,189,248,.35);
+      border-radius: 18px;
+      padding: 26px;
+      text-align: center;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 14px 30px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #04121f;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .btn-download:hover { opacity: .9; transform: translateY(-2px); }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ===== Hero / البطاقة الرئيسية ===== -->
+    <header class="hero">
+      <div class="badge">AI PROTOCOL CARD</div>
+      <h1>بروتوكول <span>MCP</span> — سياق النموذج</h1>
+      <p class="desc">
+        بروتوكول مفتوح يوحّد ربط نماذج الذكاء الاصطناعي بالمصادر الخارجية (بيانات، أدوات، خدمات)
+        عبر خوادم وعملاء ورسائل JSON-RPC.
+      </p>
+    </header>
+
+    <!-- ===== بيانات البروتوكول ===== -->
+    <section>
+      <h2>بيانات البروتوكول</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="label">الاسم الكامل</div>
+          <div class="value accent">Model Context Protocol</div>
+        </div>
+        <div class="card">
+          <div class="label">المطوّر</div>
+          <div class="value">Anthropic</div>
+        </div>
+        <div class="card">
+          <div class="label">سنة الإصدار</div>
+          <div class="value purple">2024</div>
+        </div>
+        <div class="card">
+          <div class="label">الترخيص</div>
+          <div class="value green">مفتوح المصدر</div>
+        </div>
+        <div class="card">
+          <div class="label">شكل الرسائل</div>
+          <div class="value">JSON-RPC 2.0</div>
+        </div>
+        <div class="card">
+          <div class="label">الحالة</div>
+          <div class="value green">معيار صناعي معتمد</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== القدرات ===== -->
+    <section>
+      <h2>القدرات (Capabilities)</h2>
+      <div class="panel">
+        <div class="tags">
+          <span class="tag">resources</span>
+          <span class="tag">prompts</span>
+          <span class="tag">tools</span>
+          <span class="tag">sampling</span>
+          <span class="tag">roots</span>
+        </div>
+        <p style="margin-top:14px;color:var(--muted);font-size:14px;">
+          وسائل النقل المدعومة: stdio • HTTP with SSE • Streamable HTTP
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== حالات الاستخدام ===== -->
+    <section>
+      <h2>حالات الاستخدام</h2>
+      <div class="panel">
+        <ul class="clean">
+          <li>ربط النموذج بقواعد البيانات</li>
+          <li>منح النموذج أدوات تنفيذ</li>
+          <li>دمج أنظمة المؤسسات مع المساعدين الذكيين</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== العلماء / المساهمون ===== -->
+    <section>
+      <h2>العلماء والمساهمون</h2>
+      <div class="panel">
+        <ul class="clean">
+          <li>فريق Anthropic — التطوير والصيانة</li>
+          <li>مجتمع المطوّرين المفتوح المصدر — إضافات وخوادم</li>
+          <li>مزوّدو النماذج والأدوات — دعم التوافق</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== الاختبارات ===== -->
+    <section>
+      <h2>الاختبارات</h2>
+      <div class="panel">
+        <div class="tests">
+          <div class="test">✔ اختبار اكتشاف الأدوات</div>
+          <div class="test">✔ اختبار استدعاء الموارد</div>
+          <div class="test">✔ اختبار الاستدعاء عبر JSON-RPC</div>
+          <div class="test">✔ اختبار النقل عبر stdio</div>
+          <div class="test">✔ اختبار النقل عبر HTTP</div>
+          <div class="test">✔ اختبار الصلاحيات والأمان</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== تحميل JSON ===== -->
+    <div class="download-box">
+      <h2 style="border:none;padding:0;">تحميل التقرير بصيغة JSON</h2>
+      <p style="color:var(--muted);font-size:14px;margin-top:8px;">
+        يحتوي الملف على تقرير كامل لبروتوكولات الذكاء الاصطناعي (MCP، A2A، OpenAI API، وغيرها).
+      </p>
+      <a class="btn-download" href="ai-protocols-report.json" download>
+        ⬇ تحميل ملف JSON
+      </a>
+    </div>
+
+    <footer>
+      تقرير بروتوكولات الذكاء الاصطناعي — الإصدار 1.0 | صفحة توضيحية بصيغة XHTML
+    </footer>
+
+  </div>
+
+  <!-- ===== ملف JSON مضمّن للتحميل المباشر ===== -->
+  <script type="application/json" id="reportData">
+  {
+    "report_metadata": {
+      "title": "تقرير بروتوكولات الذكاء الاصطناعي",
+      "title_en": "AI Protocols Report",
+      "version": "1.0",
+      "language": "ar",
+      "format": "JSON",
+      "generated_at": "2025-01-01T00:00:00Z",
+      "status": "draft"
+    },
+    "executive_summary": {
+      "overview": "تقرير يوثّق أهم بروتوكولات الذكاء الاصطناعي المستخدمة في ربط النماذج والوكلاء والأدوات والبيانات.",
+      "key_findings": [
+        "بروتوكول MCP أصبح معياراً فعلياً لربط النماذج بالأدوات والبيانات.",
+        "بروتوكول A2A يستهدف التواصل بين الوكلاء.",
+        "معايير OpenAI API هي الأكثر انتشاراً للوصول إلى النماذج.",
+        "البروتوكولات مفتوحة المصدر تسرّع التبني."
+      ]
+    },
+    "protocols": [
+      {
+        "id": "PROT-001",
+        "name": "MCP",
+        "full_name": "Model Context Protocol",
+        "name_ar": "بروتوكول سياق النموذج",
+        "type": "context_and_tool_integration",
+        "developer": "Anthropic",
+        "release_year": 2024,
+        "license": "open_source",
+        "description": "بروتوكول مفتوح يوحّد طريقة ربط نماذج الذكاء الاصطناعي بالمصادر الخارجية عبر خوادم وعملاء باستخدام رسائل JSON-RPC.",
+        "transport": ["stdio", "HTTP with SSE", "Streamable HTTP"],
+        "message_format": "JSON-RPC 2.0",
+        "capabilities": ["resources", "prompts", "tools", "sampling", "roots"],
+        "use_cases": [
+          "ربط النموذج بقواعد البيانات",
+          "منح النموذج أدوات تنفيذ",
+          "دمج أنظمة المؤسسات مع المساعدين الذكيين"
+        ],
+        "status": "adopted_industry_standard",
+        "official_url": "https://modelcontextprotocol.io"
+      },
+      {
+        "id": "PROT-002",
+        "name": "A2A",
+        "full_name": "Agent2Agent Protocol",
+        "name_ar": "بروتوكول التواصل بين الوكلاء",
+        "type": "agent_interoperability",
+        "developer": "Google",
+        "release_year": 2025,
+        "license": "open_source",
+        "description": "بروتوكول يسمح لوكلاء الذكاء الاصطناعي بالتواصل والتعاون وتبادل المهام.",
+        "message_format": "JSON-RPC 2.0 over HTTP(S)",
+        "capabilities": ["agent_discovery", "task_delegation", "streaming", "push_notifications"],
+        "use_cases": ["تنسيق فرق من الوكلاء", "تكامل وكلاء من منصات مختلفة", "أتمتة سير العمل"],
+        "status": "emerging",
+        "official_url": "https://a2a-protocol.org"
+      },
+      {
+        "id": "PROT-003",
+        "name": "OpenAI API",
+        "full_name": "OpenAI Chat Completions & Responses API",
+        "name_ar": "واجهة برمجة OpenAI",
+        "type": "model_access_api",
+        "developer": "OpenAI",
+        "release_year": 2022,
+        "license": "proprietary_spec_public",
+        "description": "واجهة REST قياسية للوصول إلى النماذج اللغوية.",
+        "message_format": "JSON over HTTPS",
+        "capabilities": ["chat_completions", "responses", "function_calling", "embeddings", "streaming"],
+        "use_cases": ["استدعاء النماذج اللغوية", "بناء تطبيقات محادثة"],
+        "status": "de_facto_standard",
+        "official_url": "https://platform.openai.com/docs"
+      }
+    ],
+    "comparison_table": [
+      { "protocol": "MCP", "primary_goal": "ربط النموذج بالأدوات والبيانات", "layer": "Context/Tools", "maturity": "high" },
+      { "protocol": "A2A", "primary_goal": "تواصل الوكلاء مع بعضهم", "layer": "Agent-to-Agent", "maturity": "medium" },
+      { "protocol": "OpenAI API", "primary_goal": "الوصول إلى النموذج", "layer": "Model Access", "maturity": "high" }
+    ],
+    "tests": [
+      "اختبار اكتشاف الأدوات",
+      "اختبار استدعاء الموارد",
+      "اختبار الاستدعاء عبر JSON-RPC",
+      "اختبار النقل عبر stdio",
+      "اختبار النقل عبر HTTP",
+      "اختبار الصلاحيات والأمان"
+    ],
+    "recommendations": [
+      "اعتماد MCP كطبقة تكامل قياسية للأدوات والبيانات.",
+      "مراقبة A2A لتنسيق الوكلاء.",
+      "استخدام واجهات متوافقة مع OpenAI لضمان قابلية تبديل المزوّد."
+    ],
+    "references": [
+      "https://modelcontextprotocol.io",
+      "https://a2a-protocol.org",
+      "https://platform.openai.com/docs"
+    ]
+  }
+  </script>
+
+  <!-- ===== سكربت لتحميل الـJSON من داخل الصفحة ===== -->
+  <script>
+    (function () {
+      var raw = document.getElementById("reportData").textContent;
+      var blob = new Blob([raw], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+
+      var btn = document.querySelector(".btn-download");
+      btn.setAttribute("href", url);
+      btn.setAttribute("download", "ai-protocols-report.json");
+
+      // تحديث الرابط عند الإغلاق
+      window.addEventListener("beforeunload", function () {
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
