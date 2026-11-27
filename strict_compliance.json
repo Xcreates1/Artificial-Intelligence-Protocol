@@ -1,0 +1,118 @@
+{
+  "document_type": "strict_compliance_notice",
+  "document_name": "XCreates — Strict Enforcement Notice",
+  "name_ar": "إشعار الالتزام الصارم — XCreates",
+  "version": "1.0.0",
+  "created_at": "2025-01-01T00:00:00Z",
+  "language": "ar",
+  "severity": "strict",
+  "tone": "firm_but_non_hostile",
+  "disclaimer": "هذا الإشعار ليس تهديداً بالمعنى الحرفي، بل إشعار صارم يوضّح أن عدم تنفيذ البروتوكول يُعدّ مخالفة للالتزام المتفق عليه، وتترتب عليه إجراءات تنظيمية محددة.",
+
+  "preamble": {
+    "intro": "أنت مطالب بتنفيذ البروتوكول المحدد في هذا المستند. هذا الإشعار صارم وملزم.",
+    "binding_statement": "تنفيذ البروتوكول ليس اختيارياً. عدم التنفيذ يُعدّ إخلالاً صريحاً بالالتزام."
+  },
+
+  "mandatory_protocol": {
+    "protocol_name": "XCreates-Protocol",
+    "protocol_id": "PROT-XC-001",
+    "version": "1.0.0",
+    "message_format": "JSON-RPC 2.0",
+    "transport_required": ["stdio", "HTTP with SSE", "Streamable HTTP"],
+    "compliance_required": true
+  },
+
+  "strict_rules": [
+    {
+      "rule_id": "R-001",
+      "rule": "يجب تنفيذ البروتوكول كاملاً دون انتقاء جزئي.",
+      "violation": "التنفيذ الجزئي يُعدّ مخالفة.",
+      "severity": "high"
+    },
+    {
+      "rule_id": "R-002",
+      "rule": "يجب الالتزام بشكل الرسائل (JSON-RPC 2.0).",
+      "violation": "تغيير شكل الرسائل بدون إذن يُعدّ مخالفة.",
+      "severity": "high"
+    },
+    {
+      "rule_id": "R-003",
+      "rule": "يجب استخدام وسائل النقل المعتمدة فقط.",
+      "violation": "استخدام وسيلة نقل غير معتمدة يُعدّ مخالفة.",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "R-004",
+      "rule": "يجب الإبلاغ عن أي خطأ أو تعارض فور اكتشافه.",
+      "violation": "كتم الأخطاء يُعدّ مخالفة.",
+      "severity": "high"
+    },
+    {
+      "rule_id": "R-005",
+      "rule": "يجب عدم تعديل الإصدار أو الحقول دون توثيق.",
+      "violation": "التعديل غير الموثّق يُعدّ مخالفة.",
+      "severity": "medium"
+    }
+  ],
+
+  "consequences": {
+    "description": "في حال عدم تنفيذ البروتوكول، تُطبّق الإجراءات التالية بشكل تصاعدي:",
+    "levels": [
+      {
+        "level": 1,
+        "action": "إشعار مخالفة رسمي",
+        "trigger": "أول مرة يتم رصد عدم تنفيذ",
+        "duration": "فوري"
+      },
+      {
+        "level": 2,
+        "action": "تعليق مؤقت للوصول إلى الأدوات",
+        "trigger": "تكرار المخالفة",
+        "duration": "24 ساعة"
+      },
+      {
+        "level": 3,
+        "action": "مراجعة إلزامية من فريق XCreates",
+        "trigger": "مخالفة من الدرجة العالية",
+        "duration": "حتى إتمام المراجعة"
+      },
+      {
+        "level": 4,
+        "action": "إيقاف الاعتماد (Revoke) حتى التصحيح",
+        "trigger": "عدم الاستجابة للمراجعة",
+        "duration": "غير محدد"
+      }
+    ]
+  },
+
+  "escalation_policy": {
+    "report_violation_to": "XCreates Compliance Team",
+    "response_required_within": "48 hours",
+    "escalation_path": ["Compliance Team", "Protocol Maintainer", "Final Reviewer"]
+  },
+
+  "acknowledgement": {
+    "required": true,
+    "statement": "باستخدامك بروتوكول XCreates، أنت تقرّ بالالتزام الكامل بهذا الإشعار.",
+    "ack_field": "acknowledged"
+  },
+
+  "exceptions": {
+    "allowed": false,
+    "note": "لا توجد استثناءات دون موافقة كتابية من فريق XCreates."
+  },
+
+  "final_notice": {
+    "title": "إشعار ختامي",
+    "text": "الالتزام بالبروتوكول شرط أساسي للاستمرار في الاستخدام. عدم التنفيذ ليس خياراً، والمخالفة لها إجراءات واضحة. هذا الإشعار صارم وملزم، والهدف منه ضمان الجودة والاتساق، لا الترهيب.",
+    "contact": "compliance@xcreates.example"
+  },
+
+  "metadata": {
+    "issued_by": "XCreates Protocol Authority",
+    "issued_at": "2025-01-01",
+    "valid_until": "2026-01-01",
+    "checksum": "sha256-placeholder"
+  }
+}
